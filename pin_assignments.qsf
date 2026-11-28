@@ -1,0 +1,60 @@
+# Pin assignments for topModule on the DE0-Nano (Cyclone IV E EP4CE22F17C6)
+# Append these lines to your project's .qsf, or import them with
+# Assignments > Import Assignments.
+#
+# Layout:  VGA (R2R ladders)  -> GPIO_0 (JP1)
+#          OV7670 camera      -> GPIO_1 (JP2) + GPIO_1_IN0 for PCLK
+#
+# VERIFY BEFORE WIRING: compare a few FPGA pins below with Table 3-6 (GPIO-0)
+# and Table 3-7 (GPIO-1) of the DE0-Nano User Manual. Pins confirmed against
+# published sources: CLOCK_50 = R8, KEY0 = J15, GPIO_0[0]=D3, [1]=C3, [2]=A2,
+# [9]=D5, [11]=A6, [13]=D6, [15]=C6, GPIO_1[0]=F13, [1]=T15, [3]=T13,
+# GPIO_1_IN0=T9. The rest follow the standard DE0-Nano table.
+
+# ---------------- global settings ----------------
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_global_assignment -name SDC_FILE topModule.sdc
+
+# ---------------- clock and reset ----------------
+set_location_assignment PIN_R8  -to clk_50MHz        ;# CLOCK_50
+set_location_assignment PIN_J15 -to reset_async_n    ;# KEY[0], active low
+
+# ---------------- VGA on GPIO_0 (JP1) ----------------
+#  colour[15:11] = red (5), colour[10:5] = green (6), colour[4:0] = blue (5)
+set_location_assignment PIN_D3  -to hsync_n          ;# GPIO_0[0]
+set_location_assignment PIN_C3  -to vsync_n          ;# GPIO_0[1]
+set_location_assignment PIN_A2  -to colour[0]        ;# GPIO_0[2]   blue 0
+set_location_assignment PIN_A3  -to colour[1]        ;# GPIO_0[3]   blue 1
+set_location_assignment PIN_B3  -to colour[2]        ;# GPIO_0[4]   blue 2
+set_location_assignment PIN_B4  -to colour[3]        ;# GPIO_0[5]   blue 3
+set_location_assignment PIN_A4  -to colour[4]        ;# GPIO_0[6]   blue 4
+set_location_assignment PIN_B5  -to colour[5]        ;# GPIO_0[7]   green 0
+set_location_assignment PIN_A5  -to colour[6]        ;# GPIO_0[8]   green 1
+set_location_assignment PIN_D5  -to colour[7]        ;# GPIO_0[9]   green 2
+set_location_assignment PIN_B6  -to colour[8]        ;# GPIO_0[10]  green 3
+set_location_assignment PIN_A6  -to colour[9]        ;# GPIO_0[11]  green 4
+set_location_assignment PIN_B7  -to colour[10]       ;# GPIO_0[12]  green 5
+set_location_assignment PIN_D6  -to colour[11]       ;# GPIO_0[13]  red 0
+set_location_assignment PIN_A7  -to colour[12]       ;# GPIO_0[14]  red 1
+set_location_assignment PIN_C6  -to colour[13]       ;# GPIO_0[15]  red 2
+set_location_assignment PIN_C8  -to colour[14]       ;# GPIO_0[16]  red 3
+set_location_assignment PIN_E6  -to colour[15]       ;# GPIO_0[17]  red 4
+
+# ---------------- OV7670 camera on GPIO_1 (JP2) ----------------
+set_location_assignment PIN_T9  -to pclk             ;# GPIO_1_IN0 (input-only pin)
+set_location_assignment PIN_F13 -to xclk             ;# GPIO_1[0]
+set_location_assignment PIN_T15 -to sioc             ;# GPIO_1[1]
+set_location_assignment PIN_T14 -to siod             ;# GPIO_1[2]  (needs external pull-up)
+set_location_assignment PIN_T13 -to vsync            ;# GPIO_1[3]
+set_location_assignment PIN_R13 -to href             ;# GPIO_1[4]
+set_location_assignment PIN_T12 -to d[0]             ;# GPIO_1[5]
+set_location_assignment PIN_R12 -to d[1]             ;# GPIO_1[6]
+set_location_assignment PIN_T11 -to d[2]             ;# GPIO_1[7]
+set_location_assignment PIN_T10 -to d[3]             ;# GPIO_1[8]
+set_location_assignment PIN_R11 -to d[4]             ;# GPIO_1[9]
+set_location_assignment PIN_P11 -to d[5]             ;# GPIO_1[10]
+set_location_assignment PIN_R10 -to d[6]             ;# GPIO_1[11]
+set_location_assignment PIN_N12 -to d[7]             ;# GPIO_1[12]
+set_location_assignment PIN_P9  -to cam_reset_n      ;# GPIO_1[13]
+set_location_assignment PIN_N9  -to pwdn             ;# GPIO_1[14]
